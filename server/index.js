@@ -1,19 +1,13 @@
-const express = require('express');
+const app = require('./src/app')
+const dotenv = require('dotenv')
 
 
-const app = express();
+dotenv.config()
 
-const PORT = 5500;
-
-
-//basic route: health check
-app.get('/', (req, res) => {
-    res.send({ message: "Hello from the health route" })
-})
+const PORT = process.env.PORT | 8000;
 
 
-
-// Start the server
+ //start the server
 app.listen(PORT, () => {
     console.log(`Hello from the server: Server is running on port ${PORT}`);
 })
